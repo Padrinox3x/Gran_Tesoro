@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gran Tesoro | Mis productos</title>
+<link
+    rel="stylesheet"
+    th:href="@{/css/productos.css}"
+    href="/css/productos.css"
+>
+</head>
+
+<body>
+
+<header class="encabezado">
+
+    <nav class="barra-navegacion">
+
+        <a
+            href="/subastas"
+            class="marca"
+        >
+            <span class="marca-icono">♛</span>
+
+            <span>
+                <strong>Gran Tesoro</strong>
+                <small>Casa de subastas</small>
+            </span>
+        </a>
+
+        <div class="navegacion-enlaces">
+
+            <a href="/subastas">
+                Subastas
+            </a>
+
+             <a href="/cartera.html">
+           Cartera
+           </a>
+
+            <a
+                href="/productos"
+                class="activo"
+            >
+                Inventario
+            </a>
+
+            <a href="/subastas/mis-subastas">
+                Mis subastas
+            </a>
+
+            <a href="/pujas/mis-pujas">
+                Mis pujas
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main class="contenido-principal">
+
+    <section class="cabecera-pagina">
+
+        <div>
+
+            <span class="etiqueta-superior">
+                Inventario personal
+            </span>
+
+            <h1>Mis productos</h1>
+
+            <p>
+                Administra los productos que puedes publicar
+                dentro de una subasta.
+            </p>
+
+        </div>
+
+      <a
+    href="/productos/crear"
+    class="boton boton-principal"
+>
+    <span aria-hidden="true">＋</span>
+    Registrar producto
+    </a>
+
+    </section>
+
+    <section class="resumen-productos">
+
+        <article class="tarjeta-resumen">
+
+            <div class="resumen-icono">
+                ◈
+            </div>
+
+            <div>
+                <span>Total de productos</span>
+                <strong id="totalProductos">0</strong>
+            </div>
+
+        </article>
+
+        <article class="tarjeta-resumen">
+
+            <div class="resumen-icono">
+                ✓
+            </div>
+
+            <div>
+                <span>Disponibles</span>
+                <strong id="totalDisponibles">0</strong>
+            </div>
+
+        </article>
+
+        <article class="tarjeta-resumen">
+
+            <div class="resumen-icono">
+                ◷
+            </div>
+
+            <div>
+                <span>En subasta</span>
+                <strong id="totalEnSubasta">0</strong>
+            </div>
+
+        </article>
+
+        <article class="tarjeta-resumen">
+
+            <div class="resumen-icono">
+                ★
+            </div>
+
+            <div>
+                <span>Vendidos</span>
+                <strong id="totalVendidos">0</strong>
+            </div>
+
+        </article>
+
+    </section>
+
+    <section class="panel-productos">
+
+        <div class="barra-herramientas">
+
+            <div class="campo-busqueda">
+
+                <span aria-hidden="true">⌕</span>
+
+                <input
+                    type="search"
+                    id="buscarProducto"
+                    placeholder="Buscar por nombre o descripción"
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <select
+                id="filtroEstado"
+                aria-label="Filtrar productos por estado"
+            >
+                <option value="TODOS">
+                    Todos los estados
+                </option>
+
+                <option value="DISPONIBLE">
+                    Disponibles
+                </option>
+
+                <option value="RESERVADO">
+                    Reservados
+                </option>
+
+                <option value="SUBASTADO">
+                    En subasta
+                </option>
+
+                <option value="VENDIDO">
+                    Vendidos
+                </option>
+            </select>
+
+            <button
+                type="button"
+                id="botonActualizar"
+                class="boton boton-secundario"
+            >
+                ↻ Actualizar
+            </button>
+
+        </div>
+
+        <div
+            id="mensajeError"
+            class="mensaje mensaje-error oculto"
+            role="alert"
+        ></div>
+
+        <div
+            id="estadoCarga"
+            class="estado-carga"
+        >
+            <div class="spinner"></div>
+            <p>Cargando productos...</p>
+        </div>
+
+        <div
+            id="estadoVacio"
+            class="estado-vacio oculto"
+        >
+            <div class="estado-vacio-icono">
+                ◇
+            </div>
+
+            <h2>No tienes productos registrados</h2>
+
+            <p>
+                Registra tu primer producto para comenzar
+                a publicar subastas.
+            </p>
+
+        <a
+    href="/productos/crear"
+    class="boton boton-principal"
+      >
+    Registrar producto
+     </a>
+        </div>
+
+        <div
+            id="contenedorProductos"
+            class="cuadricula-productos oculto"
+        ></div>
+
+    </section>
+
+</main>
+
+<footer class="pie-pagina">
+
+    <p>
+        Gran Tesoro · Servicio de subastas e inventario
+    </p>
+
+</footer>
+
+<script
+    th:src="@{/js/productos.js}"
+    src="/js/productos.js"
+></script>
+
+</body>
+</html>

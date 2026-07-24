@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gran Tesoro | Detalle de subasta</title>
+
+    <link
+        rel="stylesheet"
+        th:href="@{/css/subastas.css}"
+        href="/css/subastas.css"
+    >
+
+    <style>
+        .detalle-subasta-grid {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1.25fr)
+                minmax(330px, 0.75fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .detalle-columna-principal,
+        .detalle-columna-lateral {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detalle-imagen-contenedor {
+            position: relative;
+            overflow: hidden;
+
+            width: 100%;
+            min-height: 430px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(245, 190, 79, 0.11),
+                    transparent 60%
+                ),
+                var(--fondo-secundario);
+
+            border: 1px solid var(--borde);
+            border-radius: 17px;
+        }
+
+        .detalle-imagen {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+        }
+
+        .detalle-estado {
+            position: absolute;
+            top: 17px;
+            right: 17px;
+
+            padding: 8px 13px;
+
+            border: 1px solid;
+            border-radius: 999px;
+
+            backdrop-filter: blur(14px);
+
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }
+
+        .detalle-producto-id {
+            display: block;
+            margin-bottom: 8px;
+
+            color: var(--dorado);
+
+            font-size: 0.73rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .detalle-producto-nombre {
+            margin-bottom: 13px;
+
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+        }
+
+        .detalle-producto-descripcion {
+            color: var(--texto-secundario);
+            line-height: 1.75;
+            white-space: pre-line;
+        }
+
+        .precio-actual-panel {
+            padding: 21px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(245, 190, 79, 0.11),
+                    rgba(245, 190, 79, 0.04)
+                );
+
+            border: 1px solid rgba(245, 190, 79, 0.22);
+            border-radius: 15px;
+        }
+
+        .precio-actual-panel span {
+            display: block;
+            margin-bottom: 7px;
+
+            color: var(--texto-secundario);
+            font-size: 0.78rem;
+        }
+
+        .precio-actual-panel strong {
+            display: block;
+
+            color: var(--dorado-claro);
+            font-size: clamp(2rem, 5vw, 2.7rem);
+            line-height: 1;
+        }
+
+        .precio-actual-panel small {
+            display: block;
+            margin-top: 10px;
+
+            color: var(--texto-secundario);
+            font-size: 0.75rem;
+        }
+
+        .contador-principal {
+            padding: 18px;
+
+            text-align: center;
+
+            background: rgba(86, 168, 255, 0.07);
+            border: 1px solid rgba(86, 168, 255, 0.18);
+            border-radius: 14px;
+        }
+
+        .contador-principal span {
+            display: block;
+            margin-bottom: 7px;
+
+            color: var(--texto-secundario);
+            font-size: 0.76rem;
+        }
+
+        .contador-principal strong {
+            color: #b8dcff;
+            font-size: 1.45rem;
+            letter-spacing: 0.04em;
+        }
+
+        .contador-principal.finalizada {
+            background: rgba(167, 117, 255, 0.07);
+            border-color: rgba(167, 117, 255, 0.18);
+        }
+
+        .contador-principal.finalizada strong {
+            color: #d7c2ff;
+        }
+
+        .contador-principal.cancelada {
+            background: rgba(255, 104, 120, 0.07);
+            border-color: rgba(255, 104, 120, 0.18);
+        }
+
+        .contador-principal.cancelada strong {
+            color: #ffd2d8;
+        }
+
+        .datos-subasta-detalle {
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+            gap: 11px;
+        }
+
+        .dato-detalle {
+            min-height: 88px;
+            padding: 15px;
+
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+        }
+
+        .dato-detalle span {
+            display: block;
+            margin-bottom: 7px;
+
+            color: var(--texto-secundario);
+            font-size: 0.71rem;
+        }
+
+        .dato-detalle strong {
+            display: block;
+
+            color: var(--texto);
+            font-size: 0.91rem;
+            overflow-wrap: anywhere;
+        }
+
+        .formulario-puja {
+            margin-top: 18px;
+        }
+
+        .entrada-puja {
+            position: relative;
+        }
+
+        .entrada-puja > span {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+
+            color: var(--dorado);
+            transform: translateY(-50%);
+
+            font-weight: 850;
+        }
+
+        .entrada-puja input {
+            width: 100%;
+            min-height: 54px;
+            padding: 13px 14px 13px 37px;
+
+            color: var(--texto);
+            background: var(--superficie-suave);
+
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            outline: none;
+
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .entrada-puja input:focus {
+            border-color: rgba(245, 190, 79, 0.65);
+
+            box-shadow:
+                0 0 0 4px rgba(245, 190, 79, 0.08);
+        }
+
+        .entrada-puja input.invalido {
+            border-color: var(--rojo);
+
+            box-shadow:
+                0 0 0 4px rgba(255, 104, 120, 0.08);
+        }
+
+        .entrada-puja input:disabled {
+            cursor: not-allowed;
+            opacity: 0.58;
+        }
+
+        .ayuda-puja {
+            margin: 8px 0 15px;
+
+            color: var(--texto-secundario);
+            line-height: 1.5;
+            font-size: 0.76rem;
+        }
+
+        .error-puja {
+            display: block;
+            min-height: 18px;
+            margin-top: 6px;
+
+            color: #ff9dab;
+            font-size: 0.76rem;
+        }
+
+        .boton-pujar {
+            width: 100%;
+        }
+
+        .mensaje-restriccion {
+            padding: 14px;
+
+            color: #ffe2a7;
+            background: rgba(255, 173, 84, 0.08);
+            border: 1px solid rgba(255, 173, 84, 0.23);
+            border-radius: 12px;
+
+            line-height: 1.55;
+            font-size: 0.82rem;
+        }
+
+        .historial-encabezado {
+            margin-bottom: 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .historial-encabezado h2 {
+            font-size: 1.25rem;
+        }
+
+        .historial-encabezado span {
+            color: var(--texto-secundario);
+            font-size: 0.8rem;
+        }
+
+        .lista-pujas {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .puja-item {
+            padding: 14px 15px;
+
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1fr)
+                auto;
+            gap: 14px;
+            align-items: center;
+
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+        }
+
+        .puja-item:first-child {
+            background: rgba(245, 190, 79, 0.07);
+            border-color: rgba(245, 190, 79, 0.18);
+        }
+
+        .puja-usuario {
+            display: block;
+            margin-bottom: 4px;
+
+            color: var(--texto);
+            font-size: 0.88rem;
+            font-weight: 750;
+        }
+
+        .puja-fecha {
+            color: var(--texto-secundario);
+            font-size: 0.72rem;
+        }
+
+        .puja-monto {
+            color: var(--dorado-claro);
+            font-size: 1rem;
+            font-weight: 850;
+            text-align: right;
+        }
+
+        .historial-vacio {
+            padding: 30px 20px;
+
+            color: var(--texto-secundario);
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px dashed var(--borde);
+            border-radius: 13px;
+
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .mensaje-exito {
+            color: #bcf8d8;
+            background: rgba(71, 209, 140, 0.1);
+            border-color: rgba(71, 209, 140, 0.3);
+        }
+
+        @media (max-width: 920px) {
+            .detalle-subasta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detalle-columna-lateral {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .detalle-imagen-contenedor,
+            .detalle-imagen {
+                min-height: 300px;
+                height: 300px;
+            }
+
+            .datos-subasta-detalle {
+                grid-template-columns: 1fr;
+            }
+
+            .puja-item {
+                grid-template-columns: 1fr;
+            }
+
+            .puja-monto {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body
+    th:attr="data-subasta-id=${subastaId}"
+    data-subasta-id=""
+>
+
+<header class="encabezado">
+
+    <nav class="barra-navegacion">
+
+        <a
+            href="/subastas"
+            class="marca"
+        >
+            <span class="marca-icono">♛</span>
+
+            <span>
+                <strong>Gran Tesoro</strong>
+                <small>Casa de subastas</small>
+            </span>
+        </a>
+
+        <div class="navegacion-enlaces">
+
+            <a
+                href="/subastas"
+                class="activo"
+            >
+                Subastas
+            </a>
+
+            <a href="/cartera.html">
+                Cartera
+            </a>
+
+            <a href="/productos">
+                Inventario
+            </a>
+
+            <a href="/subastas/mis-subastas">
+                Mis subastas
+            </a>
+
+            <a href="/pujas/mis-pujas">
+                Mis pujas
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main class="contenido-principal">
+
+    <section class="cabecera-pagina">
+
+        <div>
+
+            <span class="etiqueta-superior">
+                Mercado de subastas
+            </span>
+
+            <h1>Detalle de subasta</h1>
+
+            <p>
+                Consulta la información de la publicación,
+                revisa las pujas realizadas y participa
+                mientras la subasta permanezca activa.
+            </p>
+
+        </div>
+
+        <a
+            href="/subastas"
+            class="boton boton-secundario"
+        >
+            ← Volver a subastas
+        </a>
+
+    </section>
+
+    <div
+        id="mensajeError"
+        class="mensaje mensaje-error oculto"
+        role="alert"
+    ></div>
+
+    <div
+        id="mensajeExito"
+        class="mensaje mensaje-exito oculto"
+        role="status"
+    ></div>
+
+    <section
+        id="estadoCarga"
+        class="estado-carga"
+    >
+        <div class="spinner"></div>
+
+        <p>
+            Cargando información de la subasta...
+        </p>
+    </section>
+
+    <section
+        id="contenidoDetalle"
+        class="detalle-subasta-grid oculto"
+    >
+
+        <div class="detalle-columna-principal">
+
+            <article class="panel">
+
+                <div class="detalle-imagen-contenedor">
+
+                    <img
+                        id="detalleImagen"
+                        class="detalle-imagen"
+                        src="https://placehold.co/1000x700/111528/f5be4f?text=Gran+Tesoro"
+                        alt="Imagen del producto"
+                    >
+
+                    <span
+                        id="detalleEstado"
+                        class="detalle-estado estado-programada"
+                    >
+                        Programada
+                    </span>
+
+                </div>
+
+            </article>
+
+            <article class="panel">
+
+                <span
+                    id="detalleIdentificador"
+                    class="detalle-producto-id"
+                >
+                    Subasta
+                </span>
+
+                <h2
+                    id="detalleNombre"
+                    class="detalle-producto-nombre"
+                >
+                    Nombre del producto
+                </h2>
+
+                <p
+                    id="detalleDescripcion"
+                    class="detalle-producto-descripcion"
+                >
+                    Descripción del producto.
+                </p>
+
+            </article>
+
+            <article class="panel">
+
+                <div class="historial-encabezado">
+
+                    <h2>Historial de pujas</h2>
+
+                    <span id="totalPujasTexto">
+                        0 pujas
+                    </span>
+
+                </div>
+
+                <div
+                    id="listaPujas"
+                    class="lista-pujas"
+                ></div>
+
+                <div
+                    id="historialVacio"
+                    class="historial-vacio oculto"
+                >
+                    Esta subasta todavía no ha recibido pujas.
+                    Sé el primero en participar.
+                </div>
+
+            </article>
+
+        </div>
+
+        <aside class="detalle-columna-lateral">
+
+            <article class="panel">
+
+                <div class="precio-actual-panel">
+
+                    <span id="etiquetaPrecioActual">
+                        Precio actual
+                    </span>
+
+                    <strong id="detallePrecioActual">
+                        $0.00
+                    </strong>
+
+                    <small id="detallePrecioInformacion">
+                        Precio inicial: $0.00
+                    </small>
+
+                </div>
+
+                <div
+                    id="contadorPrincipal"
+                    class="contador-principal"
+                >
+
+                    <span id="contadorEtiqueta">
+                        Tiempo restante
+                    </span>
+
+                    <strong id="contadorTiempo">
+                        00:00:00
+                    </strong>
+
+                </div>
+
+            </article>
+
+            <article class="panel">
+
+                <div class="panel-encabezado">
+
+                    <div>
+                        <span class="panel-etiqueta">
+                            Información
+                        </span>
+
+                        <h2>Datos de la subasta</h2>
+                    </div>
+
+                </div>
+
+                <div class="datos-subasta-detalle">
+
+                    <div class="dato-detalle">
+
+                        <span>Precio inicial</span>
+
+                        <strong id="detallePrecioInicial">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+                    <div class="dato-detalle">
+
+                        <span>Incremento mínimo</span>
+
+                        <strong id="detalleIncremento">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+                    <div class="dato-detalle">
+
+                        <span>Fecha de inicio</span>
+
+                        <strong id="detalleFechaInicio">
+                            Sin fecha
+                        </strong>
+
+                    </div>
+
+                    <div class="dato-detalle">
+
+                        <span>Fecha de cierre</span>
+
+                        <strong id="detalleFechaCierre">
+                            Sin fecha
+                        </strong>
+
+                    </div>
+
+                    <div class="dato-detalle">
+
+                        <span>Total de pujas</span>
+
+                        <strong id="detalleTotalPujas">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="dato-detalle">
+
+                        <span>Vendedor</span>
+
+                        <strong id="detalleVendedor">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <article
+                id="panelPuja"
+                class="panel"
+            >
+
+                <div class="panel-encabezado">
+
+                    <div>
+                        <span class="panel-etiqueta">
+                            Participar
+                        </span>
+
+                        <h2>Realizar una puja</h2>
+                    </div>
+
+                </div>
+
+                <p class="ayuda-puja">
+                    Tu oferta debe ser igual o mayor al monto mínimo
+                    solicitado para esta subasta.
+                </p>
+
+                <form
+                    id="formularioPuja"
+                    class="formulario-puja"
+                    novalidate
+                >
+
+                    <label
+                        for="montoPuja"
+                        class="oculto"
+                    >
+                        Monto de la puja
+                    </label>
+
+                    <div class="entrada-puja">
+
+                        <span>$</span>
+
+                        <input
+                            type="number"
+                            id="montoPuja"
+                            name="monto"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="0.00"
+                            required
+                        >
+
+                    </div>
+
+                    <span
+                        id="errorMontoPuja"
+                        class="error-puja"
+                    ></span>
+
+                    <p
+                        id="montoMinimoTexto"
+                        class="ayuda-puja"
+                    >
+                        Puja mínima: $0.00
+                    </p>
+
+                    <button
+                        type="submit"
+                        id="botonPujar"
+                        class="boton boton-principal boton-pujar"
+                    >
+                        Realizar puja
+                    </button>
+
+                </form>
+
+                <div
+                    id="mensajeRestriccion"
+                    class="mensaje-restriccion oculto"
+                ></div>
+
+            </article>
+
+        </aside>
+
+    </section>
+
+</main>
+
+<footer class="pie-pagina">
+
+    <p>
+        Gran Tesoro · Servicio de subastas e inventario
+    </p>
+
+</footer>
+
+<script
+    th:src="@{/js/detalle-subasta.js}"
+    src="/js/detalle-subasta.js"
+></script>
+
+</body>
+</html>

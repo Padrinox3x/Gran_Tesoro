@@ -1,0 +1,997 @@
+:root {
+    --fondo-principal: #070912;
+    --fondo-secundario: #0d1020;
+
+    --superficie: rgba(19, 23, 42, 0.94);
+    --superficie-clara: #171b31;
+    --superficie-suave: rgba(255, 255, 255, 0.045);
+
+    --borde: rgba(255, 255, 255, 0.09);
+    --borde-dorado: rgba(245, 190, 79, 0.28);
+
+    --dorado: #f5be4f;
+    --dorado-claro: #ffe19a;
+    --dorado-oscuro: #b47b19;
+
+    --texto: #f7f7fb;
+    --texto-secundario: #a8aec3;
+    --texto-apagado: #777f99;
+
+    --verde: #47d18c;
+    --azul: #56a8ff;
+    --rojo: #ff6878;
+    --naranja: #ffad54;
+    --morado: #a775ff;
+
+    --radio: 18px;
+    --radio-pequeno: 11px;
+
+    --sombra:
+        0 18px 55px rgba(0, 0, 0, 0.28);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    color: var(--texto);
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(245, 190, 79, 0.12),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at bottom left,
+            rgba(86, 168, 255, 0.08),
+            transparent 30%
+        ),
+        var(--fondo-principal);
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* =====================================================
+   ENCABEZADO
+===================================================== */
+
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    background: rgba(7, 9, 18, 0.86);
+    border-bottom: 1px solid var(--borde);
+
+    backdrop-filter: blur(18px);
+}
+
+.barra-navegacion {
+    width: min(1180px, calc(100% - 36px));
+    min-height: 76px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca-icono {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    color: #151009;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--dorado-claro),
+            var(--dorado)
+        );
+
+    border-radius: 13px;
+
+    box-shadow:
+        0 8px 25px rgba(245, 190, 79, 0.2);
+
+    font-size: 1.35rem;
+}
+
+.marca strong,
+.marca small {
+    display: block;
+}
+
+.marca strong {
+    font-size: 1.02rem;
+}
+
+.marca small {
+    margin-top: 2px;
+
+    color: var(--texto-secundario);
+    font-size: 0.73rem;
+}
+
+.navegacion-enlaces {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navegacion-enlaces a {
+    padding: 10px 14px;
+
+    color: var(--texto-secundario);
+    border-radius: 10px;
+
+    font-size: 0.91rem;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.navegacion-enlaces a:hover,
+.navegacion-enlaces a.activo {
+    color: var(--texto);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* =====================================================
+   CONTENIDO GENERAL
+===================================================== */
+
+.contenido-principal {
+    width: min(1180px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 55px 0 70px;
+}
+
+.cabecera-pagina {
+    margin-bottom: 30px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.etiqueta-superior {
+    display: inline-block;
+    margin-bottom: 10px;
+
+    color: var(--dorado);
+
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.cabecera-pagina h1 {
+    margin-bottom: 10px;
+
+    font-size:
+        clamp(2rem, 5vw, 3.15rem);
+
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.cabecera-pagina p {
+    max-width: 650px;
+
+    color: var(--texto-secundario);
+    line-height: 1.65;
+}
+
+.panel {
+    padding: 25px;
+
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    box-shadow: var(--sombra);
+}
+
+.panel-encabezado {
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.panel-encabezado h2 {
+    margin-top: 4px;
+    font-size: 1.3rem;
+}
+
+.panel-etiqueta {
+    color: var(--dorado);
+
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+   BOTONES
+===================================================== */
+
+.boton {
+    min-height: 44px;
+    padding: 11px 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    cursor: pointer;
+    font-weight: 720;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.boton:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.boton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.boton-principal {
+    color: #171008;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--dorado-claro),
+            var(--dorado)
+        );
+
+    box-shadow:
+        0 12px 28px rgba(245, 190, 79, 0.16);
+}
+
+.boton-secundario {
+    color: var(--texto);
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    border-color: var(--borde);
+}
+
+.boton-peligro {
+    color: #ffd9de;
+
+    background:
+        rgba(255, 104, 120, 0.1);
+
+    border-color:
+        rgba(255, 104, 120, 0.22);
+}
+
+/* =====================================================
+   CREAR SUBASTA
+===================================================== */
+
+.crear-subasta-contenedor {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.12fr)
+        minmax(340px, 0.88fr);
+
+    gap: 24px;
+    align-items: start;
+}
+
+.vista-previa-panel {
+    position: sticky;
+    top: 100px;
+}
+
+.indicador {
+    padding: 7px 11px;
+
+    border: 1px solid;
+    border-radius: 999px;
+
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.indicador-programada {
+    color: #b8dcff;
+
+    background:
+        rgba(86, 168, 255, 0.13);
+
+    border-color:
+        rgba(86, 168, 255, 0.28);
+}
+
+.indicador-activa {
+    color: #aef4ce;
+
+    background:
+        rgba(71, 209, 140, 0.13);
+
+    border-color:
+        rgba(71, 209, 140, 0.28);
+}
+
+/* =====================================================
+   FORMULARIOS
+===================================================== */
+
+.grupo-formulario {
+    margin-bottom: 20px;
+}
+
+.grupo-formulario label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--texto);
+
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.grupo-formulario input,
+.grupo-formulario select,
+.grupo-formulario textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+
+    color: var(--texto);
+    background: var(--superficie-suave);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-pequeno);
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.grupo-formulario textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.grupo-formulario select option {
+    color: var(--texto);
+    background: var(--fondo-secundario);
+}
+
+.grupo-formulario input:focus,
+.grupo-formulario select:focus,
+.grupo-formulario textarea:focus {
+    border-color:
+        rgba(245, 190, 79, 0.65);
+
+    box-shadow:
+        0 0 0 4px rgba(245, 190, 79, 0.08);
+}
+
+.grupo-formulario input.invalido,
+.grupo-formulario select.invalido,
+.grupo-formulario textarea.invalido {
+    border-color: var(--rojo);
+
+    box-shadow:
+        0 0 0 4px rgba(255, 104, 120, 0.08);
+}
+
+.grupo-formulario input:disabled,
+.grupo-formulario select:disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+}
+
+.formulario-dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.campo-moneda {
+    position: relative;
+}
+
+.campo-moneda > span {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+
+    z-index: 1;
+
+    color: var(--dorado);
+    transform: translateY(-50%);
+
+    font-weight: 800;
+}
+
+.campo-moneda input {
+    padding-left: 34px;
+}
+
+.ayuda-campo {
+    margin-top: 7px;
+
+    color: var(--texto-secundario);
+    line-height: 1.45;
+
+    font-size: 0.75rem;
+}
+
+.error-campo {
+    display: block;
+    min-height: 18px;
+    margin-top: 6px;
+
+    color: #ff9dab;
+    font-size: 0.76rem;
+}
+
+.separador-formulario {
+    margin: 7px 0 22px;
+    padding: 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    background:
+        rgba(245, 190, 79, 0.06);
+
+    border:
+        1px solid rgba(245, 190, 79, 0.14);
+
+    border-radius: 13px;
+}
+
+.separador-icono {
+    width: 39px;
+    height: 39px;
+
+    flex: 0 0 39px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--dorado);
+
+    background:
+        rgba(245, 190, 79, 0.1);
+
+    border-radius: 11px;
+
+    font-size: 1.1rem;
+}
+
+.separador-formulario strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.separador-formulario p {
+    color: var(--texto-secundario);
+    line-height: 1.45;
+
+    font-size: 0.78rem;
+}
+
+.resumen-duracion {
+    margin-top: 3px;
+    padding: 14px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background:
+        rgba(86, 168, 255, 0.07);
+
+    border:
+        1px solid rgba(86, 168, 255, 0.15);
+
+    border-radius: 12px;
+}
+
+.resumen-duracion span {
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+}
+
+.resumen-duracion strong {
+    color: #b8dcff;
+    text-align: right;
+}
+
+.acciones-formulario {
+    margin-top: 27px;
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 11px;
+}
+
+.mensaje-sin-productos {
+    margin-bottom: 22px;
+    padding: 16px;
+
+    color: #ffe2a7;
+
+    background:
+        rgba(255, 173, 84, 0.09);
+
+    border:
+        1px solid rgba(255, 173, 84, 0.23);
+
+    border-radius: 13px;
+}
+
+.mensaje-sin-productos strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.mensaje-sin-productos p {
+    margin-bottom: 14px;
+
+    color: var(--texto-secundario);
+    line-height: 1.55;
+
+    font-size: 0.84rem;
+}
+
+/* =====================================================
+   VISTA PREVIA
+===================================================== */
+
+.subasta-preview {
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            155deg,
+            rgba(28, 32, 57, 0.98),
+            rgba(14, 17, 31, 0.98)
+        );
+
+    border: 1px solid var(--borde);
+    border-radius: 17px;
+}
+
+.subasta-preview-imagen-contenedor {
+    position: relative;
+
+    height: 265px;
+    overflow: hidden;
+
+    background: #0d1020;
+}
+
+.subasta-preview-imagen {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.estado-subasta {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    padding: 7px 11px;
+
+    border: 1px solid;
+    border-radius: 999px;
+
+    backdrop-filter: blur(12px);
+
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.estado-programada {
+    color: #b8dcff;
+
+    background:
+        rgba(86, 168, 255, 0.18);
+
+    border-color:
+        rgba(86, 168, 255, 0.33);
+}
+
+.estado-activa {
+    color: #aef4ce;
+
+    background:
+        rgba(71, 209, 140, 0.18);
+
+    border-color:
+        rgba(71, 209, 140, 0.33);
+}
+
+.estado-finalizada {
+    color: #d7c2ff;
+
+    background:
+        rgba(167, 117, 255, 0.18);
+
+    border-color:
+        rgba(167, 117, 255, 0.33);
+}
+
+.subasta-preview-contenido {
+    padding: 20px;
+}
+
+.producto-identificador {
+    display: inline-block;
+    margin-bottom: 7px;
+
+    color: var(--dorado);
+
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.subasta-preview-contenido h3 {
+    margin-bottom: 9px;
+    font-size: 1.3rem;
+}
+
+.subasta-preview-contenido > p {
+    min-height: 45px;
+    margin-bottom: 20px;
+
+    color: var(--texto-secundario);
+    line-height: 1.55;
+
+    font-size: 0.86rem;
+
+    display: -webkit-box;
+    overflow: hidden;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.precio-principal {
+    margin-bottom: 15px;
+    padding: 15px;
+
+    background:
+        rgba(245, 190, 79, 0.07);
+
+    border:
+        1px solid rgba(245, 190, 79, 0.16);
+
+    border-radius: 13px;
+}
+
+.precio-principal span {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+}
+
+.precio-principal strong {
+    color: var(--dorado-claro);
+    font-size: 1.65rem;
+}
+
+.datos-subasta-preview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.datos-subasta-preview > div {
+    padding: 13px;
+
+    background:
+        rgba(255, 255, 255, 0.035);
+
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+}
+
+.datos-subasta-preview span,
+.contador-preview span {
+    display: block;
+    margin-bottom: 6px;
+
+    color: var(--texto-secundario);
+    font-size: 0.7rem;
+}
+
+.datos-subasta-preview strong {
+    font-size: 0.84rem;
+}
+
+.contador-preview {
+    margin-top: 10px;
+    padding: 13px;
+
+    text-align: center;
+
+    background:
+        rgba(86, 168, 255, 0.06);
+
+    border:
+        1px solid rgba(86, 168, 255, 0.14);
+
+    border-radius: 11px;
+}
+
+.contador-preview strong {
+    color: #b8dcff;
+}
+
+.informacion-importante {
+    margin-top: 16px;
+    padding: 14px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    background:
+        rgba(255, 173, 84, 0.07);
+
+    border:
+        1px solid rgba(255, 173, 84, 0.17);
+
+    border-radius: 12px;
+}
+
+.informacion-icono {
+    width: 27px;
+    height: 27px;
+
+    flex: 0 0 27px;
+
+    display: grid;
+    place-items: center;
+
+    color: #1a1108;
+    background: var(--naranja);
+
+    border-radius: 50%;
+
+    font-weight: 900;
+}
+
+.informacion-importante p {
+    color: var(--texto-secundario);
+    line-height: 1.55;
+
+    font-size: 0.79rem;
+}
+
+/* =====================================================
+   MENSAJES Y CARGA
+===================================================== */
+
+.mensaje {
+    margin-bottom: 18px;
+    padding: 13px 15px;
+
+    border: 1px solid;
+    border-radius: 11px;
+
+    font-size: 0.88rem;
+}
+
+.mensaje-error {
+    color: #ffd2d8;
+
+    background:
+        rgba(255, 104, 120, 0.1);
+
+    border-color:
+        rgba(255, 104, 120, 0.27);
+}
+
+.mensaje-exito {
+    color: #bcf8d8;
+
+    background:
+        rgba(71, 209, 140, 0.1);
+
+    border-color:
+        rgba(71, 209, 140, 0.3);
+}
+
+.estado-carga {
+    min-height: 320px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.estado-carga p {
+    color: var(--texto-secundario);
+}
+
+.spinner {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 15px;
+
+    border:
+        4px solid rgba(255, 255, 255, 0.1);
+
+    border-top-color: var(--dorado);
+    border-radius: 50%;
+
+    animation:
+        girar 0.8s linear infinite;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.pie-pagina {
+    padding: 25px;
+
+    color: var(--texto-secundario);
+    border-top: 1px solid var(--borde);
+
+    text-align: center;
+    font-size: 0.79rem;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 950px) {
+
+    .navegacion-enlaces {
+        display: none;
+    }
+
+    .crear-subasta-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .vista-previa-panel {
+        position: static;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .barra-navegacion,
+    .contenido-principal {
+        width:
+            min(100% - 24px, 1180px);
+    }
+
+    .contenido-principal {
+        padding-top: 35px;
+    }
+
+    .cabecera-pagina {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cabecera-pagina .boton {
+        width: 100%;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .formulario-dos-columnas,
+    .datos-subasta-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-formulario {
+        flex-direction: column-reverse;
+    }
+
+    .acciones-formulario .boton {
+        width: 100%;
+    }
+
+    .resumen-duracion {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resumen-duracion strong {
+        text-align: left;
+    }
+
+    .subasta-preview-imagen-contenedor {
+        height: 230px;
+    }
+}

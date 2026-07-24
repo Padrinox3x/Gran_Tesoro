@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/register.css">
+    <title>Registro Usuario</title>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1 class="logo">
+        GRAN TESORO
+    </h1>
+
+    <h2 class="casino">
+        Subastas
+    </h2>
+
+    <p class="subtitulo">
+
+        Únete al mejor sitio de subastas en línea y comienza a explorar un mar de oportunidades.
+
+    </p>
+
+    <form id="registroForm">
+
+        <label>Nombre</label>
+
+        <input
+        type="text"
+        id="username"
+        placeholder="Tu nombre">
+
+        <label>Correo electrónico</label>
+
+        <input
+        type="email"
+        id="email"
+        placeholder="correo@ejemplo.com">
+
+        <label>Contraseña</label>
+
+        <input
+        type="password"
+        id="password"
+        placeholder="********">
+
+        <button type="submit">
+
+            CREAR CUENTA
+
+        </button>
+
+    </form>
+
+    <div class="login">
+
+        ¿Ya tienes una cuenta?
+
+        <br><br>
+
+        <a href="/login.html">
+
+            Iniciar sesión
+
+        </a>
+
+    </div>
+
+    <div id="resultado"></div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const formulario = document.getElementById("registroForm");
+    const resultado = document.getElementById("resultado");
+    const boton = formulario.querySelector('button[type="submit"]');
+
+    formulario.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const usuario = {
+            username: document.getElementById("username").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value
+        };
+
+        if (!usuario.username || !usuario.email || !usuario.password) {
+            resultado.textContent = "Todos los campos son obligatorios.";
+            return;
+        }
+
+        boton.disabled = true;
+        boton.textContent = "CREANDO CUENTA...";
+
+        try {
+
+            const respuesta = await fetch("/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(usuario)
+            });
+
+            const tipoContenido =
+                respuesta.headers.get("content-type") || "";
+
+            let data;
+
+            if (tipoContenido.includes("application/json")) {
+                data = await respuesta.json();
+            } else {
+                data = await respuesta.text();
+            }
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    typeof data === "string"
+                        ? data
+                        : data.message || `Error HTTP ${respuesta.status}`
+                );
+            }
+
+            resultado.innerHTML = `
+                <p>Usuario registrado correctamente.</p>
+            `;
+
+            formulario.reset();
+
+            setTimeout(() => {
+                window.location.href = "/login.html";
+            }, 1200);
+
+        } catch (error) {
+
+            console.error("Error al registrar:", error);
+
+            resultado.textContent =
+                error.message || "Error al registrar usuario";
+
+        } finally {
+
+            boton.disabled = false;
+            boton.textContent = "CREAR CUENTA";
+        }
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gran Tesoro | Subastas</title>
+
+    <link
+        rel="stylesheet"
+        th:href="@{/css/subastas.css}"
+        href="/css/subastas.css"
+    >
+
+    <style>
+        .resumen-subastas {
+            margin-bottom: 25px;
+
+            display: grid;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .resumen-tarjeta {
+            padding: 19px;
+
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            box-shadow: var(--sombra);
+        }
+
+        .resumen-tarjeta span {
+            display: block;
+            margin-bottom: 8px;
+
+            color: var(--texto-secundario);
+            font-size: 0.78rem;
+        }
+
+        .resumen-tarjeta strong {
+            color: var(--texto);
+            font-size: 1.8rem;
+        }
+
+        .resumen-tarjeta.activa strong {
+            color: var(--verde);
+        }
+
+        .resumen-tarjeta.programada strong {
+            color: var(--azul);
+        }
+
+        .resumen-tarjeta.finalizada strong {
+            color: var(--morado);
+        }
+
+        .barra-filtros {
+            margin-bottom: 25px;
+            padding: 17px;
+
+            display: grid;
+            grid-template-columns:
+                minmax(220px, 1fr)
+                190px
+                210px
+                auto;
+            gap: 12px;
+
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+        }
+
+        .barra-filtros input,
+        .barra-filtros select {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 13px;
+
+            color: var(--texto);
+            background: var(--superficie-suave);
+
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .barra-filtros input:focus,
+        .barra-filtros select:focus {
+            border-color: rgba(245, 190, 79, 0.65);
+            box-shadow:
+                0 0 0 4px rgba(245, 190, 79, 0.08);
+        }
+
+        .barra-filtros select option {
+            color: var(--texto);
+            background: var(--fondo-secundario);
+        }
+
+        .subastas-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta-subasta {
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .tarjeta-subasta:hover {
+            transform: translateY(-4px);
+            border-color: var(--borde-dorado);
+        }
+
+        .tarjeta-subasta-imagen-contenedor {
+            position: relative;
+            height: 230px;
+            overflow: hidden;
+
+            background: var(--fondo-secundario);
+        }
+
+        .tarjeta-subasta-imagen {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform 0.35s ease;
+        }
+
+        .tarjeta-subasta:hover
+        .tarjeta-subasta-imagen {
+            transform: scale(1.04);
+        }
+
+        .etiqueta-estado-subasta {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+
+            padding: 7px 11px;
+
+            border: 1px solid;
+            border-radius: 999px;
+
+            backdrop-filter: blur(12px);
+
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .etiqueta-activa {
+            color: #aef4ce;
+            background: rgba(71, 209, 140, 0.2);
+            border-color: rgba(71, 209, 140, 0.35);
+        }
+
+        .etiqueta-programada {
+            color: #b8dcff;
+            background: rgba(86, 168, 255, 0.2);
+            border-color: rgba(86, 168, 255, 0.35);
+        }
+
+        .etiqueta-finalizada {
+            color: #d7c2ff;
+            background: rgba(167, 117, 255, 0.2);
+            border-color: rgba(167, 117, 255, 0.35);
+        }
+
+        .etiqueta-cancelada {
+            color: #ffd2d8;
+            background: rgba(255, 104, 120, 0.2);
+            border-color: rgba(255, 104, 120, 0.35);
+        }
+
+        .tarjeta-subasta-contenido {
+            padding: 20px;
+
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        .subasta-identificador {
+            display: block;
+            margin-bottom: 7px;
+
+            color: var(--dorado);
+
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .tarjeta-subasta h2 {
+            margin-bottom: 8px;
+
+            font-size: 1.25rem;
+            line-height: 1.25;
+        }
+
+        .tarjeta-descripcion {
+            min-height: 44px;
+            margin-bottom: 18px;
+
+            color: var(--texto-secundario);
+            line-height: 1.55;
+
+            font-size: 0.84rem;
+
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+        }
+
+        .precio-actual {
+            margin-bottom: 13px;
+            padding: 14px;
+
+            background: rgba(245, 190, 79, 0.07);
+            border: 1px solid rgba(245, 190, 79, 0.16);
+            border-radius: 12px;
+        }
+
+        .precio-actual span {
+            display: block;
+            margin-bottom: 4px;
+
+            color: var(--texto-secundario);
+            font-size: 0.72rem;
+        }
+
+        .precio-actual strong {
+            color: var(--dorado-claro);
+            font-size: 1.55rem;
+        }
+
+        .datos-subasta {
+            margin-bottom: 14px;
+
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .dato-subasta {
+            padding: 11px;
+
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+        }
+
+        .dato-subasta span {
+            display: block;
+            margin-bottom: 5px;
+
+            color: var(--texto-secundario);
+            font-size: 0.68rem;
+        }
+
+        .dato-subasta strong {
+            font-size: 0.82rem;
+        }
+
+        .contador-subasta {
+            margin-bottom: 16px;
+            padding: 11px;
+
+            color: #b8dcff;
+            background: rgba(86, 168, 255, 0.06);
+            border: 1px solid rgba(86, 168, 255, 0.15);
+            border-radius: 10px;
+
+            text-align: center;
+            font-size: 0.79rem;
+            font-weight: 750;
+        }
+
+        .tarjeta-subasta-acciones {
+            margin-top: auto;
+
+            display: flex;
+            gap: 9px;
+        }
+
+        .tarjeta-subasta-acciones .boton {
+            flex: 1;
+        }
+
+        .estado-vacio {
+            min-height: 330px;
+            padding: 35px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            background: var(--superficie);
+            border: 1px dashed var(--borde);
+            border-radius: 18px;
+        }
+
+        .estado-vacio-icono {
+            width: 65px;
+            height: 65px;
+            margin-bottom: 17px;
+
+            display: grid;
+            place-items: center;
+
+            color: var(--dorado);
+            background: rgba(245, 190, 79, 0.09);
+            border-radius: 20px;
+
+            font-size: 1.8rem;
+        }
+
+        .estado-vacio h2 {
+            margin-bottom: 9px;
+        }
+
+        .estado-vacio p {
+            max-width: 490px;
+            margin-bottom: 19px;
+
+            color: var(--texto-secundario);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1000px) {
+            .subastas-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .barra-filtros {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 750px) {
+            .resumen-subastas {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .subastas-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .barra-filtros,
+            .resumen-subastas {
+                grid-template-columns: 1fr;
+            }
+
+            .tarjeta-subasta-imagen-contenedor {
+                height: 215px;
+            }
+
+            .tarjeta-subasta-acciones {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="encabezado">
+
+    <nav class="barra-navegacion">
+
+        <a href="/subastas" class="marca">
+
+            <span class="marca-icono">♛</span>
+
+            <span>
+                <strong>Gran Tesoro</strong>
+                <small>Casa de subastas</small>
+            </span>
+
+        </a>
+
+        <div class="navegacion-enlaces">
+
+            <a
+                href="/subastas"
+                class="activo"
+            >
+                Subastas
+            </a>
+
+          <a href="/cartera.html">
+           Cartera
+           </a>
+            <a href="/productos">
+                Inventario
+            </a>
+
+            <a href="/subastas/mis-subastas">
+                Mis subastas
+            </a>
+
+            <a href="/pujas/mis-pujas">
+                Mis pujas
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main class="contenido-principal">
+
+    <section class="cabecera-pagina">
+
+        <div>
+
+            <span class="etiqueta-superior">
+                Mercado de subastas
+            </span>
+
+            <h1>Subastas</h1>
+
+            <p>
+                Explora los productos publicados, revisa sus precios
+                actuales y participa antes de que termine el tiempo.
+            </p>
+
+        </div>
+
+        <a
+            href="/subastas/crear"
+            class="boton boton-principal"
+        >
+            + Crear subasta
+        </a>
+
+    </section>
+
+    <div
+        id="mensajeError"
+        class="mensaje mensaje-error oculto"
+        role="alert"
+    ></div>
+
+    <section class="resumen-subastas">
+
+        <article class="resumen-tarjeta">
+
+            <span>Total de subastas</span>
+
+            <strong id="totalSubastas">
+                0
+            </strong>
+
+        </article>
+
+        <article class="resumen-tarjeta activa">
+
+            <span>Subastas activas</span>
+
+            <strong id="totalActivas">
+                0
+            </strong>
+
+        </article>
+
+        <article class="resumen-tarjeta programada">
+
+            <span>Programadas</span>
+
+            <strong id="totalProgramadas">
+                0
+            </strong>
+
+        </article>
+
+        <article class="resumen-tarjeta finalizada">
+
+            <span>Finalizadas</span>
+
+            <strong id="totalFinalizadas">
+                0
+            </strong>
+
+        </article>
+
+    </section>
+
+    <section class="barra-filtros">
+
+        <input
+            type="search"
+            id="buscarSubasta"
+            placeholder="Buscar producto o descripción..."
+            autocomplete="off"
+        >
+
+        <select id="filtroEstado">
+
+            <option value="TODAS">
+                Todos los estados
+            </option>
+
+            <option value="ACTIVA">
+                Activas
+            </option>
+
+            <option value="PROGRAMADA">
+                Programadas
+            </option>
+
+            <option value="FINALIZADA">
+                Finalizadas
+            </option>
+
+            <option value="CANCELADA">
+                Canceladas
+            </option>
+
+        </select>
+
+        <select id="ordenSubastas">
+
+            <option value="CIERRE_ASC">
+                Próximas a finalizar
+            </option>
+
+            <option value="CIERRE_DESC">
+                Cierre más lejano
+            </option>
+
+            <option value="PRECIO_DESC">
+                Mayor precio
+            </option>
+
+            <option value="PRECIO_ASC">
+                Menor precio
+            </option>
+
+            <option value="RECIENTES">
+                Más recientes
+            </option>
+
+        </select>
+
+        <button
+            type="button"
+            id="botonActualizar"
+            class="boton boton-secundario"
+        >
+            ↻ Actualizar
+        </button>
+
+    </section>
+
+    <section
+        id="estadoCarga"
+        class="estado-carga"
+    >
+
+        <div class="spinner"></div>
+
+        <p>
+            Cargando subastas...
+        </p>
+
+    </section>
+
+    <section
+        id="contenedorSubastas"
+        class="subastas-grid oculto"
+    ></section>
+
+    <section
+        id="estadoVacio"
+        class="estado-vacio oculto"
+    >
+
+        <div class="estado-vacio-icono">
+            ♛
+        </div>
+
+        <h2>
+            No hay subastas disponibles
+        </h2>
+
+        <p>
+            Cuando se publiquen nuevas subastas aparecerán
+            en esta sección.
+        </p>
+
+        <a
+            href="/subastas/crear"
+            class="boton boton-principal"
+        >
+            Crear una subasta
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="pie-pagina">
+
+    <p>
+        Gran Tesoro · Servicio de subastas e inventario
+    </p>
+
+</footer>
+
+<script
+    th:src="@{/js/subastas.js}"
+    src="/js/subastas.js"
+></script>
+
+</body>
+</html>

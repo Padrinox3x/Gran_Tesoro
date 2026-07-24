@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gran Tesoro | Detalle del producto</title>
+
+    <link
+        rel="stylesheet"
+        th:href="@{/css/productos.css}"
+        href="/css/productos.css"
+    >
+
+    <style>
+        .detalle-contenedor {
+            display: grid;
+            grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .detalle-imagen-panel,
+        .detalle-informacion-panel {
+            padding: 24px;
+
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: var(--radio);
+            box-shadow: var(--sombra);
+        }
+
+        .detalle-imagen-contenedor {
+            position: relative;
+            overflow: hidden;
+
+            width: 100%;
+            min-height: 420px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(245, 190, 79, 0.13),
+                    transparent 60%
+                ),
+                #0d1020;
+
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+        }
+
+        .detalle-imagen {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+
+        .detalle-estado {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+
+            padding: 7px 12px;
+
+            border: 1px solid;
+            border-radius: 999px;
+            backdrop-filter: blur(12px);
+
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .detalle-identificador {
+            display: inline-block;
+            margin-bottom: 10px;
+
+            color: var(--dorado);
+            font-size: 0.78rem;
+            font-weight: 750;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        .detalle-titulo {
+            margin-bottom: 18px;
+
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+        }
+
+        .detalle-descripcion {
+            margin-bottom: 26px;
+
+            color: var(--texto-secundario);
+            line-height: 1.75;
+            white-space: pre-line;
+        }
+
+        .detalle-datos {
+            margin-bottom: 26px;
+
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .detalle-dato {
+            min-height: 94px;
+            padding: 17px;
+
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+        }
+
+        .detalle-dato span {
+            display: block;
+            margin-bottom: 8px;
+
+            color: var(--texto-secundario);
+            font-size: 0.78rem;
+        }
+
+        .detalle-dato strong {
+            display: block;
+
+            color: var(--texto);
+            font-size: 1.05rem;
+            overflow-wrap: anywhere;
+        }
+
+        .detalle-acciones {
+            padding-top: 22px;
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+
+            border-top: 1px solid var(--borde);
+        }
+
+        .detalle-acciones .boton {
+            flex: 1;
+            min-width: 145px;
+        }
+
+        .mensaje-exito {
+            color: #bcf8d8;
+            background: rgba(71, 209, 140, 0.1);
+            border-color: rgba(71, 209, 140, 0.3);
+        }
+
+        .detalle-no-disponible {
+            margin-top: 18px;
+            padding: 13px 15px;
+
+            color: #ffe2a7;
+            background: rgba(255, 173, 84, 0.1);
+            border: 1px solid rgba(255, 173, 84, 0.28);
+            border-radius: 11px;
+
+            line-height: 1.5;
+            font-size: 0.86rem;
+        }
+
+        .modal-fondo {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+
+            padding: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-contenido {
+            width: min(470px, 100%);
+            padding: 25px;
+
+            background: var(--superficie-clara);
+            border: 1px solid var(--borde);
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+        }
+
+        .modal-contenido h2 {
+            margin-bottom: 12px;
+        }
+
+        .modal-contenido p {
+            margin-bottom: 22px;
+
+            color: var(--texto-secundario);
+            line-height: 1.6;
+        }
+
+        .modal-acciones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        @media (max-width: 850px) {
+            .detalle-contenedor {
+                grid-template-columns: 1fr;
+            }
+
+            .detalle-imagen-contenedor,
+            .detalle-imagen {
+                min-height: 340px;
+                height: 340px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .detalle-imagen-panel,
+            .detalle-informacion-panel {
+                padding: 16px;
+            }
+
+            .detalle-datos {
+                grid-template-columns: 1fr;
+            }
+
+            .detalle-imagen-contenedor,
+            .detalle-imagen {
+                min-height: 280px;
+                height: 280px;
+            }
+
+            .detalle-acciones {
+                flex-direction: column;
+            }
+
+            .detalle-acciones .boton {
+                width: 100%;
+            }
+
+            .modal-acciones {
+                flex-direction: column-reverse;
+            }
+
+            .modal-acciones .boton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body
+    th:attr="data-producto-id=${productoId}"
+    data-producto-id=""
+>
+
+<header class="encabezado">
+
+    <nav class="barra-navegacion">
+
+        <a
+            href="/subastas"
+            class="marca"
+        >
+            <span class="marca-icono">♛</span>
+
+            <span>
+                <strong>Gran Tesoro</strong>
+                <small>Casa de subastas</small>
+            </span>
+        </a>
+
+        <div class="navegacion-enlaces">
+
+            <a href="/subastas">
+                Subastas
+            </a>
+
+             <a href="/cartera.html">
+           Cartera
+           </a>
+
+            <a
+                href="/productos"
+                class="activo"
+            >
+                Inventario
+            </a>
+
+            <a href="/subastas/mis-subastas">
+                Mis subastas
+            </a>
+
+            <a href="/pujas/mis-pujas">
+                Mis pujas
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main class="contenido-principal">
+
+    <section class="cabecera-pagina">
+
+        <div>
+
+            <span class="etiqueta-superior">
+                Inventario personal
+            </span>
+
+            <h1>Detalle del producto</h1>
+
+            <p>
+                Consulta la información completa del producto
+                registrado en tu inventario.
+            </p>
+
+        </div>
+
+        <a
+            href="/productos"
+            class="boton boton-secundario"
+        >
+            ← Volver al inventario
+        </a>
+
+    </section>
+
+    <div
+        id="mensajeError"
+        class="mensaje mensaje-error oculto"
+        role="alert"
+    ></div>
+
+    <div
+        id="mensajeExito"
+        class="mensaje mensaje-exito oculto"
+        role="status"
+    ></div>
+
+    <section
+        id="estadoCarga"
+        class="estado-carga"
+    >
+        <div class="spinner"></div>
+
+        <p>
+            Cargando información del producto...
+        </p>
+    </section>
+
+    <section
+        id="contenidoDetalle"
+        class="detalle-contenedor oculto"
+    >
+
+        <article class="detalle-imagen-panel">
+
+            <div class="detalle-imagen-contenedor">
+
+                <img
+                    id="detalleImagen"
+                    class="detalle-imagen"
+                    src="https://placehold.co/800x600/111528/f5be4f?text=Gran+Tesoro"
+                    alt="Imagen del producto"
+                >
+
+                <span
+                    id="detalleEstado"
+                    class="detalle-estado estado-disponible"
+                >
+                    Disponible
+                </span>
+
+            </div>
+
+        </article>
+
+        <article class="detalle-informacion-panel">
+
+            <span
+                id="detalleIdentificador"
+                class="detalle-identificador"
+            >
+                Producto
+            </span>
+
+            <h2
+                id="detalleNombre"
+                class="detalle-titulo"
+            >
+                Nombre del producto
+            </h2>
+
+            <p
+                id="detalleDescripcion"
+                class="detalle-descripcion"
+            >
+                Descripción del producto.
+            </p>
+
+            <div class="detalle-datos">
+
+                <div class="detalle-dato">
+
+                    <span>
+                        Cantidad disponible
+                    </span>
+
+                    <strong id="detalleCantidad">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="detalle-dato">
+
+                    <span>
+                        Estado actual
+                    </span>
+
+                    <strong id="detalleEstadoTexto">
+                        Sin estado
+                    </strong>
+
+                </div>
+
+                <div class="detalle-dato">
+
+                    <span>
+                        Fecha de registro
+                    </span>
+
+                    <strong id="detalleFecha">
+                        Sin fecha
+                    </strong>
+
+                </div>
+
+                <div class="detalle-dato">
+
+                    <span>
+                        Identificador del propietario
+                    </span>
+
+                    <strong id="detallePropietario">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div
+                id="mensajeNoDisponible"
+                class="detalle-no-disponible oculto"
+            >
+                Este producto no se encuentra disponible para edición,
+                eliminación o publicación en una nueva subasta.
+            </div>
+
+            <div class="detalle-acciones">
+
+                <button
+                    type="button"
+                    id="botonEditar"
+                    class="boton boton-secundario"
+                >
+                    Editar producto
+                </button>
+
+                <button
+                    type="button"
+                    id="botonSubastar"
+                    class="boton boton-principal"
+                >
+                    Publicar en subasta
+                </button>
+
+                <button
+                    type="button"
+                    id="botonEliminar"
+                    class="boton boton-peligro"
+                >
+                    Eliminar
+                </button>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+<footer class="pie-pagina">
+
+    <p>
+        Gran Tesoro · Servicio de subastas e inventario
+    </p>
+
+</footer>
+
+<div
+    id="modalEliminar"
+    class="modal-fondo oculto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloModalEliminar"
+>
+
+    <div class="modal-contenido">
+
+        <h2 id="tituloModalEliminar">
+            Eliminar producto
+        </h2>
+
+        <p>
+            ¿Estás seguro de que deseas eliminar
+            <strong id="nombreProductoEliminar">
+                este producto
+            </strong>?
+            Esta acción no se puede deshacer.
+        </p>
+
+        <div class="modal-acciones">
+
+            <button
+                type="button"
+                id="botonCancelarEliminacion"
+                class="boton boton-secundario"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                id="botonConfirmarEliminacion"
+                class="boton boton-peligro"
+            >
+                Sí, eliminar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script
+    th:src="@{/js/detalle-producto.js}"
+    src="/js/detalle-producto.js"
+></script>
+
+</body>
+</html>

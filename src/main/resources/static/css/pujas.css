@@ -1,0 +1,1031 @@
+:root {
+    --fondo-principal: #070912;
+    --fondo-secundario: #0d1020;
+
+    --superficie: rgba(19, 23, 42, 0.94);
+    --superficie-clara: #171b31;
+    --superficie-suave: rgba(255, 255, 255, 0.045);
+
+    --borde: rgba(255, 255, 255, 0.09);
+    --borde-dorado: rgba(245, 190, 79, 0.28);
+
+    --dorado: #f5be4f;
+    --dorado-claro: #ffe19a;
+
+    --texto: #f7f7fb;
+    --texto-secundario: #a8aec3;
+    --texto-apagado: #777f99;
+
+    --verde: #47d18c;
+    --azul: #56a8ff;
+    --rojo: #ff6878;
+    --naranja: #ffad54;
+    --morado: #a775ff;
+
+    --radio: 18px;
+    --radio-pequeno: 11px;
+
+    --sombra:
+        0 18px 55px rgba(0, 0, 0, 0.28);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    color: var(--texto);
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(245, 190, 79, 0.12),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at bottom left,
+            rgba(86, 168, 255, 0.08),
+            transparent 30%
+        ),
+        var(--fondo-principal);
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* =====================================================
+   ENCABEZADO
+===================================================== */
+
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    background:
+        rgba(7, 9, 18, 0.86);
+
+    border-bottom:
+        1px solid var(--borde);
+
+    backdrop-filter: blur(18px);
+}
+
+.barra-navegacion {
+    width:
+        min(1180px, calc(100% - 36px));
+
+    min-height: 76px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca-icono {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    color: #151009;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--dorado-claro),
+            var(--dorado)
+        );
+
+    border-radius: 13px;
+
+    box-shadow:
+        0 8px 25px rgba(245, 190, 79, 0.2);
+
+    font-size: 1.35rem;
+}
+
+.marca strong,
+.marca small {
+    display: block;
+}
+
+.marca strong {
+    font-size: 1.02rem;
+}
+
+.marca small {
+    margin-top: 2px;
+
+    color: var(--texto-secundario);
+    font-size: 0.73rem;
+}
+
+.navegacion-enlaces {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navegacion-enlaces a {
+    padding: 10px 14px;
+
+    color: var(--texto-secundario);
+    border-radius: 10px;
+
+    font-size: 0.91rem;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.navegacion-enlaces a:hover,
+.navegacion-enlaces a.activo {
+    color: var(--texto);
+
+    background:
+        rgba(255, 255, 255, 0.07);
+}
+
+/* =====================================================
+   CONTENIDO
+===================================================== */
+
+.contenido-principal {
+    width:
+        min(1180px, calc(100% - 36px));
+
+    margin: 0 auto;
+    padding: 55px 0 70px;
+}
+
+.cabecera-pagina {
+    margin-bottom: 30px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.etiqueta-superior {
+    display: inline-block;
+    margin-bottom: 10px;
+
+    color: var(--dorado);
+
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.cabecera-pagina h1 {
+    margin-bottom: 10px;
+
+    font-size:
+        clamp(2rem, 5vw, 3.15rem);
+
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.cabecera-pagina p {
+    max-width: 650px;
+
+    color: var(--texto-secundario);
+    line-height: 1.65;
+}
+
+/* =====================================================
+   BOTONES
+===================================================== */
+
+.boton {
+    min-height: 44px;
+    padding: 11px 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border:
+        1px solid transparent;
+
+    border-radius: 11px;
+
+    cursor: pointer;
+    font-weight: 720;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.boton:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.boton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.boton-principal {
+    color: #171008;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--dorado-claro),
+            var(--dorado)
+        );
+
+    box-shadow:
+        0 12px 28px rgba(245, 190, 79, 0.16);
+}
+
+.boton-secundario {
+    color: var(--texto);
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    border-color:
+        var(--borde);
+}
+
+/* =====================================================
+   RESUMEN
+===================================================== */
+
+.resumen-pujas {
+    margin-bottom: 25px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 13px;
+}
+
+.resumen-tarjeta {
+    padding: 18px;
+
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+
+    box-shadow: var(--sombra);
+}
+
+.resumen-tarjeta span {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--texto-secundario);
+    font-size: 0.76rem;
+}
+
+.resumen-tarjeta strong {
+    display: block;
+
+    color: var(--texto);
+    font-size: 1.75rem;
+}
+
+.resumen-tarjeta.ganando strong {
+    color: var(--verde);
+}
+
+.resumen-tarjeta.superadas strong {
+    color: var(--naranja);
+}
+
+.resumen-tarjeta.ganadas strong {
+    color: var(--dorado);
+}
+
+.resumen-tarjeta.perdidas strong {
+    color: var(--rojo);
+}
+
+/* =====================================================
+   FILTROS
+===================================================== */
+
+.barra-filtros {
+    margin-bottom: 25px;
+    padding: 17px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(230px, 1fr)
+        185px
+        190px
+        auto;
+
+    gap: 12px;
+
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+}
+
+.campo-filtro {
+    position: relative;
+}
+
+.icono-busqueda {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+
+    color: var(--texto-secundario);
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.barra-filtros input,
+.barra-filtros select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+
+    color: var(--texto);
+    background: var(--superficie-suave);
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    outline: none;
+}
+
+.campo-busqueda input {
+    padding-left: 39px;
+}
+
+.barra-filtros input:focus,
+.barra-filtros select:focus {
+    border-color:
+        rgba(245, 190, 79, 0.65);
+
+    box-shadow:
+        0 0 0 4px rgba(245, 190, 79, 0.08);
+}
+
+.barra-filtros select option {
+    color: var(--texto);
+    background: var(--fondo-secundario);
+}
+
+/* =====================================================
+   TARJETAS
+===================================================== */
+
+.pujas-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.tarjeta-puja {
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    box-shadow: var(--sombra);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.tarjeta-puja:hover {
+    transform: translateY(-4px);
+    border-color: var(--borde-dorado);
+}
+
+.tarjeta-imagen-contenedor {
+    position: relative;
+
+    height: 225px;
+    overflow: hidden;
+
+    background: var(--fondo-secundario);
+}
+
+.tarjeta-imagen {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.35s ease;
+}
+
+.tarjeta-puja:hover
+.tarjeta-imagen {
+    transform: scale(1.04);
+}
+
+.estado-participacion {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    padding: 7px 11px;
+
+    border: 1px solid;
+    border-radius: 999px;
+
+    backdrop-filter: blur(12px);
+
+    font-size: 0.69rem;
+    font-weight: 800;
+}
+
+.estado-subasta-mini {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+
+    padding: 6px 10px;
+
+    border: 1px solid;
+    border-radius: 999px;
+
+    backdrop-filter: blur(12px);
+
+    font-size: 0.66rem;
+    font-weight: 800;
+}
+
+.participacion-ganando {
+    color: #aef4ce;
+
+    background:
+        rgba(71, 209, 140, 0.2);
+
+    border-color:
+        rgba(71, 209, 140, 0.38);
+}
+
+.participacion-superada {
+    color: #ffe2a7;
+
+    background:
+        rgba(255, 173, 84, 0.2);
+
+    border-color:
+        rgba(255, 173, 84, 0.38);
+}
+
+.participacion-ganada {
+    color: var(--dorado-claro);
+
+    background:
+        rgba(245, 190, 79, 0.2);
+
+    border-color:
+        rgba(245, 190, 79, 0.38);
+}
+
+.participacion-perdida,
+.participacion-cancelada {
+    color: #ffd2d8;
+
+    background:
+        rgba(255, 104, 120, 0.2);
+
+    border-color:
+        rgba(255, 104, 120, 0.38);
+}
+
+.participacion-programada {
+    color: #b8dcff;
+
+    background:
+        rgba(86, 168, 255, 0.2);
+
+    border-color:
+        rgba(86, 168, 255, 0.38);
+}
+
+.subasta-activa {
+    color: #aef4ce;
+
+    background:
+        rgba(71, 209, 140, 0.18);
+
+    border-color:
+        rgba(71, 209, 140, 0.32);
+}
+
+.subasta-programada {
+    color: #b8dcff;
+
+    background:
+        rgba(86, 168, 255, 0.18);
+
+    border-color:
+        rgba(86, 168, 255, 0.32);
+}
+
+.subasta-finalizada {
+    color: #d7c2ff;
+
+    background:
+        rgba(167, 117, 255, 0.18);
+
+    border-color:
+        rgba(167, 117, 255, 0.32);
+}
+
+.subasta-cancelada {
+    color: #ffd2d8;
+
+    background:
+        rgba(255, 104, 120, 0.18);
+
+    border-color:
+        rgba(255, 104, 120, 0.32);
+}
+
+.tarjeta-contenido {
+    padding: 20px;
+
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.subasta-identificador {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--dorado);
+
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tarjeta-contenido h2 {
+    margin-bottom: 8px;
+
+    font-size: 1.23rem;
+    line-height: 1.25;
+}
+
+.tarjeta-descripcion {
+    min-height: 44px;
+    margin-bottom: 17px;
+
+    color: var(--texto-secundario);
+    line-height: 1.55;
+
+    font-size: 0.84rem;
+
+    display: -webkit-box;
+    overflow: hidden;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    /* Standard property for compatibility */
+    line-clamp: 2;
+}
+
+/* =====================================================
+   COMPARACIÓN DE OFERTAS
+===================================================== */
+
+.comparacion-ofertas {
+    margin-bottom: 12px;
+    padding: 14px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+    gap: 10px;
+
+    background:
+        rgba(245, 190, 79, 0.06);
+
+    border:
+        1px solid rgba(245, 190, 79, 0.15);
+
+    border-radius: 12px;
+}
+
+.oferta-dato span {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--texto-secundario);
+    font-size: 0.67rem;
+}
+
+.oferta-dato strong {
+    color: var(--dorado-claro);
+    font-size: 0.97rem;
+}
+
+.separador-oferta {
+    color: var(--texto-apagado);
+}
+
+.aviso-participacion {
+    margin-bottom: 13px;
+    padding: 11px 12px;
+
+    border: 1px solid;
+    border-radius: 10px;
+
+    line-height: 1.5;
+    font-size: 0.75rem;
+}
+
+.aviso-ganando,
+.aviso-ganada {
+    color: #bcf8d8;
+
+    background:
+        rgba(71, 209, 140, 0.07);
+
+    border-color:
+        rgba(71, 209, 140, 0.18);
+}
+
+.aviso-superada,
+.aviso-programada {
+    color: #ffe2a7;
+
+    background:
+        rgba(255, 173, 84, 0.07);
+
+    border-color:
+        rgba(255, 173, 84, 0.18);
+}
+
+.aviso-perdida,
+.aviso-cancelada {
+    color: #ffd2d8;
+
+    background:
+        rgba(255, 104, 120, 0.07);
+
+    border-color:
+        rgba(255, 104, 120, 0.18);
+}
+
+/* =====================================================
+   DATOS
+===================================================== */
+
+.datos-puja {
+    margin-bottom: 13px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.dato-puja {
+    padding: 11px;
+
+    background:
+        rgba(255, 255, 255, 0.035);
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
+.dato-puja span {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--texto-secundario);
+    font-size: 0.67rem;
+}
+
+.dato-puja strong {
+    display: block;
+
+    font-size: 0.79rem;
+    overflow-wrap: anywhere;
+}
+
+.contador-puja {
+    margin-bottom: 16px;
+    padding: 11px;
+
+    color: #b8dcff;
+    background: rgba(86, 168, 255, 0.06);
+
+    border:
+        1px solid rgba(86, 168, 255, 0.15);
+
+    border-radius: 10px;
+
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 750;
+}
+
+.contador-finalizado {
+    color: #d7c2ff;
+
+    background:
+        rgba(167, 117, 255, 0.06);
+
+    border-color:
+        rgba(167, 117, 255, 0.15);
+}
+
+.contador-cancelado {
+    color: #ffd2d8;
+
+    background:
+        rgba(255, 104, 120, 0.06);
+
+    border-color:
+        rgba(255, 104, 120, 0.15);
+}
+
+.tarjeta-acciones {
+    margin-top: auto;
+
+    display: flex;
+    gap: 9px;
+}
+
+.tarjeta-acciones .boton {
+    flex: 1;
+}
+
+/* =====================================================
+   CARGA Y ESTADO VACÍO
+===================================================== */
+
+.estado-carga {
+    min-height: 320px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.estado-carga p {
+    color: var(--texto-secundario);
+}
+
+.spinner {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 15px;
+
+    border:
+        4px solid rgba(255, 255, 255, 0.1);
+
+    border-top-color: var(--dorado);
+    border-radius: 50%;
+
+    animation:
+        girar 0.8s linear infinite;
+}
+
+.estado-vacio {
+    min-height: 330px;
+    padding: 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: var(--superficie);
+
+    border:
+        1px dashed var(--borde);
+
+    border-radius: var(--radio);
+}
+
+.estado-vacio-icono {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 17px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--dorado);
+
+    background:
+        rgba(245, 190, 79, 0.09);
+
+    border-radius: 20px;
+
+    font-size: 1.8rem;
+}
+
+.estado-vacio h2 {
+    margin-bottom: 9px;
+}
+
+.estado-vacio p {
+    max-width: 490px;
+    margin-bottom: 19px;
+
+    color: var(--texto-secundario);
+    line-height: 1.6;
+}
+
+/* =====================================================
+   MENSAJES
+===================================================== */
+
+.mensaje {
+    margin-bottom: 18px;
+    padding: 13px 15px;
+
+    border: 1px solid;
+    border-radius: 11px;
+
+    font-size: 0.88rem;
+}
+
+.mensaje-error {
+    color: #ffd2d8;
+
+    background:
+        rgba(255, 104, 120, 0.1);
+
+    border-color:
+        rgba(255, 104, 120, 0.27);
+}
+
+.oculto {
+    display: none !important;
+}
+
+.pie-pagina {
+    padding: 25px;
+
+    color: var(--texto-secundario);
+    border-top: 1px solid var(--borde);
+
+    text-align: center;
+    font-size: 0.79rem;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1080px) {
+
+    .resumen-pujas {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .pujas-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+
+    .navegacion-enlaces {
+        display: none;
+    }
+
+    .barra-filtros {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .barra-navegacion,
+    .contenido-principal {
+        width:
+            min(100% - 24px, 1180px);
+    }
+
+    .contenido-principal {
+        padding-top: 35px;
+    }
+
+    .cabecera-pagina {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cabecera-pagina .boton {
+        width: 100%;
+    }
+
+    .resumen-pujas,
+    .barra-filtros,
+    .pujas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-imagen-contenedor {
+        height: 215px;
+    }
+
+    .tarjeta-acciones {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .comparacion-ofertas {
+        grid-template-columns: 1fr;
+    }
+
+    .separador-oferta {
+        transform: rotate(90deg);
+        text-align: center;
+    }
+
+    .datos-puja {
+        grid-template-columns: 1fr;
+    }
+}

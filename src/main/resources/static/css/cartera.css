@@ -1,0 +1,821 @@
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --fondo-principal: #07090f;
+    --fondo-secundario: #0d111c;
+    --tarjeta: rgba(20, 24, 36, 0.92);
+    --tarjeta-clara: rgba(255, 255, 255, 0.045);
+
+    --dorado: #f4c95d;
+    --dorado-claro: #ffe29a;
+    --dorado-oscuro: #b98920;
+
+    --verde: #20d89b;
+    --verde-oscuro: #12976e;
+
+    --rojo: #ff5c6c;
+    --rojo-oscuro: #bb3343;
+
+    --texto: #f4f5f7;
+    --texto-secundario: #9ba3b4;
+    --borde: rgba(244, 201, 93, 0.22);
+
+    --sombra:
+        0 25px 60px rgba(0, 0, 0, 0.55);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(244, 201, 93, 0.12),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(32, 216, 155, 0.08),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(89, 42, 160, 0.14),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            var(--fondo-principal),
+            var(--fondo-secundario)
+        );
+
+    background-attachment: fixed;
+}
+
+/* Decoración suave del fondo */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.012) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.012) 1px,
+            transparent 1px
+        );
+
+    background-size: 50px 50px;
+}
+
+
+/* =========================================
+   BARRA DE NAVEGACIÓN
+========================================= */
+
+.navbar {
+    min-height: 82px;
+    padding: 14px 0;
+
+    background: rgba(8, 10, 16, 0.88);
+    border-bottom: 1px solid var(--borde);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.navbar .container {
+    gap: 15px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0;
+    color: var(--dorado) !important;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    text-shadow:
+        0 0 18px rgba(244, 201, 93, 0.25);
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--dorado-claro) !important;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+main.container {
+    max-width: 1200px;
+}
+
+
+/* =========================================
+   TARJETAS
+========================================= */
+
+.wallet-card {
+    position: relative;
+    overflow: hidden;
+
+    color: var(--texto);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(28, 32, 46, 0.96),
+            rgba(13, 16, 26, 0.96)
+        );
+
+    border: 1px solid var(--borde);
+    border-radius: 26px;
+
+    box-shadow: var(--sombra);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.wallet-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--dorado),
+            transparent
+        );
+
+    opacity: 0.8;
+}
+
+.wallet-card::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: -100px;
+    right: -80px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(244, 201, 93, 0.18),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+.wallet-card:hover {
+    transform: translateY(-4px);
+
+    border-color:
+        rgba(244, 201, 93, 0.4);
+
+    box-shadow:
+        0 30px 75px rgba(0, 0, 0, 0.6),
+        0 0 35px rgba(244, 201, 93, 0.08);
+}
+
+
+/* =========================================
+   ENCABEZADOS Y TEXTOS
+========================================= */
+
+h2,
+h4 {
+    color: var(--texto);
+    font-weight: 750;
+    letter-spacing: 0.2px;
+}
+
+h2 {
+    margin-bottom: 12px;
+    font-size: 2rem;
+}
+
+h4 {
+    font-size: 1.35rem;
+}
+
+.wallet-card p {
+    color: var(--texto-secundario);
+    font-size: 0.96rem;
+}
+
+#nombreUsuario {
+    color: var(--dorado-claro);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 20px;
+
+    font-size: 48px;
+
+    border: 1px solid rgba(244, 201, 93, 0.35);
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(244, 201, 93, 0.18),
+            rgba(244, 201, 93, 0.04)
+        );
+
+    box-shadow:
+        0 16px 35px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    animation: flotar 3.5s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* =========================================
+   SALDO
+========================================= */
+
+.saldo {
+    margin-top: 6px;
+
+    color: var(--verde);
+    font-size: clamp(2.7rem, 7vw, 4.6rem);
+    font-weight: 850;
+    letter-spacing: -2px;
+    line-height: 1.1;
+
+    text-shadow:
+        0 0 25px rgba(32, 216, 155, 0.2);
+}
+
+.wallet-card hr {
+    margin: 28px 0;
+
+    border: 0;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(244, 201, 93, 0.35),
+            transparent
+        );
+
+    opacity: 1;
+}
+
+
+/* =========================================
+   BOTONES GENERALES
+========================================= */
+
+.btn {
+    border-radius: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-lg {
+    min-height: 57px;
+    font-size: 1.03rem;
+}
+
+
+/* Botón depositar */
+
+.btn-success {
+    color: #041811;
+    border: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #36e6ad,
+            var(--verde)
+        );
+
+    box-shadow:
+        0 12px 28px rgba(32, 216, 155, 0.2);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    color: #03150f;
+
+    background:
+        linear-gradient(
+            135deg,
+            #59efbd,
+            #28dba3
+        );
+
+    box-shadow:
+        0 16px 32px rgba(32, 216, 155, 0.3);
+}
+
+
+/* Botón retirar */
+
+.btn-danger {
+    color: #ffffff;
+    border: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff7885,
+            var(--rojo)
+        );
+
+    box-shadow:
+        0 12px 28px rgba(255, 92, 108, 0.2);
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff8c97,
+            #ff6574
+        );
+
+    box-shadow:
+        0 16px 32px rgba(255, 92, 108, 0.3);
+}
+
+
+/* Botón volver y actualizar */
+
+.btn-outline-warning {
+    color: var(--dorado);
+    border-color: rgba(244, 201, 93, 0.55);
+
+    background:
+        rgba(244, 201, 93, 0.04);
+}
+
+.btn-outline-warning:hover,
+.btn-outline-warning:focus {
+    color: #17120a;
+    border-color: var(--dorado);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--dorado-claro),
+            var(--dorado)
+        );
+
+    box-shadow:
+        0 12px 26px rgba(244, 201, 93, 0.2);
+}
+
+
+/* Botón cerrar sesión */
+
+.btn-outline-danger {
+    color: #ff8290;
+    border-color: rgba(255, 92, 108, 0.5);
+
+    background:
+        rgba(255, 92, 108, 0.04);
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:focus {
+    color: #ffffff;
+    border-color: var(--rojo);
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff7583,
+            var(--rojo)
+        );
+
+    box-shadow:
+        0 12px 26px rgba(255, 92, 108, 0.2);
+}
+
+
+/* Botón cancelar */
+
+.btn-secondary {
+    color: #e8eaf0;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+
+    background: #262b38;
+}
+
+.btn-secondary:hover {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.18);
+    background: #333949;
+}
+
+
+/* =========================================
+   TABLA DE MOVIMIENTOS
+========================================= */
+
+.table-responsive {
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+}
+
+.table {
+    margin-bottom: 0;
+    color: var(--texto);
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--texto);
+    --bs-table-border-color: rgba(255, 255, 255, 0.07);
+    --bs-table-hover-bg: rgba(244, 201, 93, 0.055);
+    --bs-table-hover-color: var(--texto);
+}
+
+.table thead {
+    color: var(--dorado-claro);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(244, 201, 93, 0.12),
+            rgba(244, 201, 93, 0.045)
+        );
+}
+
+.table thead th {
+    padding: 17px 15px;
+
+    color: var(--dorado-claro);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+
+    border-bottom:
+        1px solid rgba(244, 201, 93, 0.25);
+
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 17px 15px;
+
+    color: #d8dbe3;
+    font-size: 0.94rem;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.055);
+
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table tbody tr {
+    transition:
+        background-color 0.2s ease;
+}
+
+.text-success {
+    color: #32e3aa !important;
+}
+
+.text-danger {
+    color: #ff7583 !important;
+}
+
+
+/* =========================================
+   MODALES
+========================================= */
+
+.modal-backdrop.show {
+    opacity: 0.78;
+}
+
+.modal-content {
+    overflow: hidden;
+
+    color: var(--texto);
+
+    background:
+        linear-gradient(
+            145deg,
+            #191e2a,
+            #0e111a
+        );
+
+    border:
+        1px solid rgba(244, 201, 93, 0.25);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 35px 90px rgba(0, 0, 0, 0.75);
+}
+
+.modal-header {
+    padding: 20px 24px;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.075);
+}
+
+.modal-title {
+    color: var(--dorado-claro);
+    font-weight: 750;
+}
+
+.modal-body {
+    padding: 25px 24px;
+}
+
+.modal-footer {
+    padding: 18px 24px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.075);
+}
+
+.btn-close {
+    filter: invert(1) grayscale(1);
+    opacity: 0.75;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+
+/* =========================================
+   FORMULARIOS
+========================================= */
+
+.form-label {
+    margin-bottom: 9px;
+
+    color: #c8ccd5;
+    font-weight: 650;
+}
+
+.form-control {
+    min-height: 52px;
+    padding: 12px 15px;
+
+    color: var(--texto);
+
+    background:
+        rgba(255, 255, 255, 0.055);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 13px;
+
+    box-shadow: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.form-control::placeholder {
+    color: #747c8e;
+}
+
+.form-control:hover {
+    border-color:
+        rgba(244, 201, 93, 0.25);
+}
+
+.form-control:focus {
+    color: white;
+
+    background:
+        rgba(255, 255, 255, 0.075);
+
+    border-color: var(--dorado);
+
+    box-shadow:
+        0 0 0 4px rgba(244, 201, 93, 0.11);
+}
+
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.alert {
+    border: 0;
+    border-left: 4px solid;
+    border-radius: 14px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.28);
+}
+
+.alert-success {
+    color: #baffea;
+    border-left-color: var(--verde);
+    background: rgba(32, 216, 155, 0.13);
+}
+
+.alert-danger {
+    color: #ffd5da;
+    border-left-color: var(--rojo);
+    background: rgba(255, 92, 108, 0.13);
+}
+
+.alert-warning {
+    color: #ffe8ae;
+    border-left-color: var(--dorado);
+    background: rgba(244, 201, 93, 0.13);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 14px 0;
+    }
+
+    .navbar .container {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .navbar .ms-auto {
+        display: flex;
+        width: 100%;
+        gap: 9px;
+        margin-left: 0 !important;
+    }
+
+    .navbar .ms-auto .btn {
+        flex: 1;
+        margin-right: 0 !important;
+    }
+
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+
+    main.container {
+        margin-top: 30px !important;
+    }
+
+    .wallet-card {
+        padding: 24px 19px !important;
+        border-radius: 21px;
+    }
+
+    .icon {
+        width: 78px;
+        height: 78px;
+        font-size: 40px;
+        border-radius: 23px;
+    }
+
+    h2 {
+        font-size: 1.65rem;
+    }
+
+    h4 {
+        font-size: 1.15rem;
+    }
+
+    .saldo {
+        letter-spacing: -1px;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 14px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navbar .ms-auto {
+        flex-direction: column;
+    }
+
+    .navbar .ms-auto .btn {
+        width: 100%;
+    }
+
+    .wallet-card {
+        border-radius: 18px;
+    }
+
+    .saldo {
+        font-size: 2.65rem;
+    }
+
+    .modal-dialog {
+        margin: 12px;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .modal-footer .btn {
+        width: 100%;
+        margin: 0;
+    }
+}

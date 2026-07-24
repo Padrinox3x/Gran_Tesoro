@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gran Tesoro | Mis pujas</title>
+
+    <link
+        rel="stylesheet"
+        th:href="@{/css/pujas.css}"
+        href="/css/pujas.css"
+    >
+</head>
+
+<body>
+
+<header class="encabezado">
+
+    <nav class="barra-navegacion">
+
+        <a href="/subastas" class="marca">
+
+            <span class="marca-icono">♛</span>
+
+            <span>
+                <strong>Gran Tesoro</strong>
+                <small>Casa de subastas</small>
+            </span>
+
+        </a>
+
+        <div class="navegacion-enlaces">
+
+            <a href="/subastas">
+                Subastas
+            </a>
+
+             <a href="/cartera.html">
+           Cartera
+           </a>
+
+            <a href="/productos">
+                Inventario
+            </a>
+
+            <a href="/subastas/mis-subastas">
+                Mis subastas
+            </a>
+
+            <a
+                href="/pujas/mis-pujas"
+                class="activo"
+            >
+                Mis pujas
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main class="contenido-principal">
+
+    <section class="cabecera-pagina">
+
+        <div>
+
+            <span class="etiqueta-superior">
+                Panel del comprador
+            </span>
+
+            <h1>Mis pujas</h1>
+
+            <p>
+                Consulta las subastas en las que participas,
+                revisa tus mejores ofertas y comprueba si
+                continúas ganando.
+            </p>
+
+        </div>
+
+        <a
+            href="/subastas"
+            class="boton boton-principal"
+        >
+            Explorar subastas
+        </a>
+
+    </section>
+
+    <div
+        id="mensajeError"
+        class="mensaje mensaje-error oculto"
+        role="alert"
+    ></div>
+
+    <section class="resumen-pujas">
+
+        <article class="resumen-tarjeta">
+
+            <span>Participaciones</span>
+
+            <strong id="totalParticipaciones">
+                0
+            </strong>
+
+        </article>
+
+        <article class="resumen-tarjeta ganando">
+
+            <span>Ganando</span>
+
+            <strong id="totalGanando">
+                0
+            </strong>
+
+        </article>
+
+        <article class="resumen-tarjeta superadas">
+
+            <span>Superadas</span>
+
+            <strong id="totalSuperadas">
+                0
+            </strong>
+
+        </article>
+
+        <article class="resumen-tarjeta ganadas">
+
+            <span>Ganadas</span>
+
+            <strong id="totalGanadas">
+                0
+            </strong>
+
+        </article>
+
+        <article class="resumen-tarjeta perdidas">
+
+            <span>Perdidas</span>
+
+            <strong id="totalPerdidas">
+                0
+            </strong>
+
+        </article>
+
+    </section>
+
+    <section class="barra-filtros">
+
+        <div class="campo-filtro campo-busqueda">
+
+            <span class="icono-busqueda">⌕</span>
+
+            <input
+                type="search"
+                id="buscarPuja"
+                placeholder="Buscar producto o subasta..."
+                autocomplete="off"
+            >
+
+        </div>
+
+        <select id="filtroEstado">
+
+            <option value="TODAS">
+                Todos los estados
+            </option>
+
+            <option value="GANANDO">
+                Ganando
+            </option>
+
+            <option value="SUPERADA">
+                Superadas
+            </option>
+
+            <option value="GANADA">
+                Ganadas
+            </option>
+
+            <option value="PERDIDA">
+                Perdidas
+            </option>
+
+            <option value="PROGRAMADA">
+                Programadas
+            </option>
+
+            <option value="CANCELADA">
+                Canceladas
+            </option>
+
+        </select>
+
+        <select id="ordenPujas">
+
+            <option value="RECIENTES">
+                Pujas recientes
+            </option>
+
+            <option value="CIERRE_ASC">
+                Próximas a finalizar
+            </option>
+
+            <option value="MONTO_DESC">
+                Mayor oferta
+            </option>
+
+            <option value="MONTO_ASC">
+                Menor oferta
+            </option>
+
+        </select>
+
+        <button
+            type="button"
+            id="botonActualizar"
+            class="boton boton-secundario"
+        >
+            ↻ Actualizar
+        </button>
+
+    </section>
+
+    <section
+        id="estadoCarga"
+        class="estado-carga"
+    >
+
+        <div class="spinner"></div>
+
+        <p>
+            Cargando tus participaciones...
+        </p>
+
+    </section>
+
+    <section
+        id="contenedorPujas"
+        class="pujas-grid oculto"
+    ></section>
+
+    <section
+        id="estadoVacio"
+        class="estado-vacio oculto"
+    >
+
+        <div class="estado-vacio-icono">
+            ♛
+        </div>
+
+        <h2>
+            Aún no has realizado pujas
+        </h2>
+
+        <p>
+            Explora las subastas disponibles y realiza una oferta
+            para que tus participaciones aparezcan en esta sección.
+        </p>
+
+        <a
+            href="/subastas"
+            class="boton boton-principal"
+        >
+            Explorar subastas
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="pie-pagina">
+
+    <p>
+        Gran Tesoro · Servicio de subastas e inventario
+    </p>
+
+</footer>
+
+<script
+    th:src="@{/js/mis-pujas.js}"
+    src="/js/mis-pujas.js"
+></script>
+
+</body>
+</html>

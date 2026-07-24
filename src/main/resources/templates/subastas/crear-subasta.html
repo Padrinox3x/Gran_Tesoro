@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gran Tesoro | Crear subasta</title>
+
+    <link
+        rel="stylesheet"
+        th:href="@{/css/subastas.css}"
+        href="/css/subastas.css"
+    >
+</head>
+
+<body>
+
+<header class="encabezado">
+
+    <nav class="barra-navegacion">
+
+        <a href="/subastas" class="marca">
+
+            <span class="marca-icono">♛</span>
+
+            <span>
+                <strong>Gran Tesoro</strong>
+                <small>Casa de subastas</small>
+            </span>
+
+        </a>
+
+        <div class="navegacion-enlaces">
+
+            <a href="/subastas" class="activo">
+                Subastas
+            </a>
+
+            <a href="/cartera.html">
+                Cartera
+            </a>
+
+            <a href="/productos">
+                Inventario
+            </a>
+
+            <a href="/subastas/mis-subastas">
+                Mis subastas
+            </a>
+
+            <a href="/pujas/mis-pujas">
+                Mis pujas
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main class="contenido-principal">
+
+    <section class="cabecera-pagina">
+
+        <div>
+
+            <span class="etiqueta-superior">
+                Nueva publicación
+            </span>
+
+            <h1>Crear subasta</h1>
+
+            <p>
+                Selecciona un producto disponible, define el precio
+                inicial, el incremento mínimo y el periodo de la subasta.
+            </p>
+
+        </div>
+
+        <a
+            href="/productos"
+            class="boton boton-secundario"
+        >
+            ← Volver al inventario
+        </a>
+
+    </section>
+
+    <div
+        id="mensajeErrorGeneral"
+        class="mensaje mensaje-error oculto"
+        role="alert"
+    ></div>
+
+    <div
+        id="mensajeExito"
+        class="mensaje mensaje-exito oculto"
+        role="status"
+    ></div>
+
+    <section
+        id="estadoCarga"
+        class="estado-carga"
+    >
+        <div class="spinner"></div>
+
+        <p>
+            Cargando productos disponibles...
+        </p>
+    </section>
+
+    <section
+        id="contenidoCrearSubasta"
+        class="crear-subasta-contenedor oculto"
+    >
+
+        <!-- FORMULARIO -->
+        <article class="panel formulario-subasta-panel">
+
+            <div class="panel-encabezado">
+
+                <div>
+                    <span class="panel-etiqueta">
+                        Configuración
+                    </span>
+
+                    <h2>Información de la subasta</h2>
+                </div>
+
+                <span
+                    id="indicadorEstadoFormulario"
+                    class="indicador indicador-programada"
+                >
+                    Programada
+                </span>
+
+            </div>
+
+            <form
+                id="formularioSubasta"
+                novalidate
+            >
+
+                <div class="grupo-formulario">
+
+                    <label for="productoId">
+                        Producto a subastar *
+                    </label>
+
+                    <select
+                        id="productoId"
+                        name="productoId"
+                        required
+                    >
+                        <option value="">
+                            Selecciona un producto
+                        </option>
+                    </select>
+
+                    <p class="ayuda-campo">
+                        Solo aparecen productos con estado disponible.
+                    </p>
+
+                    <span
+                        id="errorProducto"
+                        class="error-campo"
+                    ></span>
+
+                </div>
+
+                <div
+                    id="mensajeSinProductos"
+                    class="mensaje-sin-productos oculto"
+                >
+                    <strong>
+                        No tienes productos disponibles.
+                    </strong>
+
+                    <p>
+                        Registra un producto o espera a que alguno vuelva
+                        a estar disponible antes de crear una subasta.
+                    </p>
+
+                    <a
+                        href="/productos/crear"
+                        class="boton boton-secundario"
+                    >
+                        Registrar producto
+                    </a>
+                </div>
+
+                <div class="formulario-dos-columnas">
+
+                    <div class="grupo-formulario">
+
+                        <label for="precioInicial">
+                            Precio inicial *
+                        </label>
+
+                        <div class="campo-moneda">
+
+                            <span>$</span>
+
+                            <input
+                                type="number"
+                                id="precioInicial"
+                                name="precioInicial"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="500.00"
+                                required
+                            >
+
+                        </div>
+
+                        <p class="ayuda-campo">
+                            Precio con el que comenzará la subasta.
+                        </p>
+
+                        <span
+                            id="errorPrecioInicial"
+                            class="error-campo"
+                        ></span>
+
+                    </div>
+
+                    <div class="grupo-formulario">
+
+                        <label for="incrementoMinimo">
+                            Incremento mínimo *
+                        </label>
+
+                        <div class="campo-moneda">
+
+                            <span>$</span>
+
+                            <input
+                                type="number"
+                                id="incrementoMinimo"
+                                name="incrementoMinimo"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="50.00"
+                                required
+                            >
+
+                        </div>
+
+                        <p class="ayuda-campo">
+                            Cantidad mínima que debe superar cada puja.
+                        </p>
+
+                        <span
+                            id="errorIncrementoMinimo"
+                            class="error-campo"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+                <div class="separador-formulario">
+
+                    <span class="separador-icono">◷</span>
+
+                    <div>
+                        <strong>Duración de la subasta</strong>
+
+                        <p>
+                            El servidor activará y finalizará la subasta
+                            automáticamente.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="formulario-dos-columnas">
+
+                    <div class="grupo-formulario">
+
+                        <label for="fechaInicio">
+                            Fecha y hora de inicio *
+                        </label>
+
+                        <input
+                            type="datetime-local"
+                            id="fechaInicio"
+                            name="fechaInicio"
+                            required
+                        >
+
+                        <span
+                            id="errorFechaInicio"
+                            class="error-campo"
+                        ></span>
+
+                    </div>
+
+                    <div class="grupo-formulario">
+
+                        <label for="fechaCierre">
+                            Fecha y hora de cierre *
+                        </label>
+
+                        <input
+                            type="datetime-local"
+                            id="fechaCierre"
+                            name="fechaCierre"
+                            required
+                        >
+
+                        <span
+                            id="errorFechaCierre"
+                            class="error-campo"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="resumenDuracion"
+                    class="resumen-duracion"
+                >
+                    <span>Duración estimada</span>
+                    <strong id="textoDuracion">Sin definir</strong>
+                </div>
+
+                <div class="acciones-formulario">
+
+                    <a
+                        href="/productos"
+                        class="boton boton-secundario"
+                    >
+                        Cancelar
+                    </a>
+
+                    <button
+                        type="submit"
+                        id="botonCrearSubasta"
+                        class="boton boton-principal"
+                    >
+                        Publicar subasta
+                    </button>
+
+                </div>
+
+            </form>
+
+        </article>
+
+        <!-- VISTA PREVIA -->
+        <aside class="panel vista-previa-panel">
+
+            <div class="panel-encabezado">
+
+                <div>
+                    <span class="panel-etiqueta">
+                        Vista previa
+                    </span>
+
+                    <h2>Publicación</h2>
+                </div>
+
+            </div>
+
+            <div class="subasta-preview">
+
+                <div class="subasta-preview-imagen-contenedor">
+
+                    <img
+                        id="vistaPreviaImagen"
+                        class="subasta-preview-imagen"
+                        src="https://placehold.co/900x600/111528/f5be4f?text=Gran+Tesoro"
+                        alt="Vista previa del producto"
+                    >
+
+                    <span
+                        id="vistaPreviaEstado"
+                        class="estado-subasta estado-programada"
+                    >
+                        Programada
+                    </span>
+
+                </div>
+
+                <div class="subasta-preview-contenido">
+
+                    <span
+                        id="vistaPreviaProductoId"
+                        class="producto-identificador"
+                    >
+                        Producto sin seleccionar
+                    </span>
+
+                    <h3 id="vistaPreviaNombre">
+                        Selecciona un producto
+                    </h3>
+
+                    <p id="vistaPreviaDescripcion">
+                        La información del producto seleccionado
+                        aparecerá en este espacio.
+                    </p>
+
+                    <div class="precio-principal">
+
+                        <span>Precio inicial</span>
+
+                        <strong id="vistaPreviaPrecio">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+                    <div class="datos-subasta-preview">
+
+                        <div>
+                            <span>Incremento mínimo</span>
+
+                            <strong id="vistaPreviaIncremento">
+                                $0.00
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Fecha de cierre</span>
+
+                            <strong id="vistaPreviaCierre">
+                                Sin definir
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="contador-preview">
+
+                        <span>Tiempo programado</span>
+
+                        <strong id="vistaPreviaDuracion">
+                            Sin definir
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="informacion-importante">
+
+                <span class="informacion-icono">!</span>
+
+                <p>
+                    Una vez creada, el producto quedará reservado.
+                    Si la subasta comienza inmediatamente, cambiará
+                    al estado en subasta.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+<footer class="pie-pagina">
+
+    <p>
+        Gran Tesoro · Servicio de subastas e inventario
+    </p>
+
+</footer>
+
+<script
+    th:src="@{/js/crear-subasta.js}"
+    src="/js/crear-subasta.js"
+></script>
+
+</body>
+</html>
